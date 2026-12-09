@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-095016-F176-ShaoZhaoCycleItalianDominationRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)=\\sum_k d_I(C_n,k)$ be the number of Italian dominating functions on the labelled cycle $C_n$, summed over all weights. Shao and Zhao ask for a complete linear recurrence via a transfer matrix. Show that for every integer $n\\ge 3$,\n\n\\[a(n+5)=2a(n+4)+2a(n+3)+a(n+2)-a(n+1)-a(n).\\]\n\nThe recurrence is initialized by\n\n\\[(a(3),a(4),a(5),a(6),a(7))=(23,60,167,467,1297).\\]",
+          "title": "Shao–Zhao’s recurrence for the total number of Italian dominating functions on cycles",
+          "value": "A fixed-order recurrence computes the total count at each cycle length from five previous counts and identifies the polynomial relation of the transfer matrix that governs the sequence."
+        },
+        "zh": {
+          "statement": "设 $a(n)=\\sum_k d_I(C_n,k)$ 为有标号环图 $C_n$ 上所有权重的意大利支配函数总数。Shao 与 Zhao 提出用转移矩阵推导一个完整的线性递推式。证明对每个整数 $n\\ge 3$，\n\n\\[a(n+5)=2a(n+4)+2a(n+3)+a(n+2)-a(n+1)-a(n).\\]\n\n递推的初值为\n\n\\[(a(3),a(4),a(5),a(6),a(7))=(23,60,167,467,1297).\\]",
+          "title": "Shao–Zhao 的环图意大利支配函数总数递推问题",
+          "value": "固定阶数的递推式用此前五个计数求出每个环长的总计数，并给出支配该序列的转移矩阵多项式关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pingping Shao",
+          "Chengye Zhao"
+        ],
+        "locator": "§9, Conclusion, second future-work bullet, p. 29. Deriving a complete linear recurrence for the total count using the transfer matrix formulation.",
+        "path": "README.md",
+        "prior_credit": "Shao and Zhao derive the cycle dynamic program in §6 and report the counts for n = 3 through 12 in §8.5, item 8. The pinned TrureTuring theorem CycleItalianDominationRecurrence.result proves the recurrence for every n ≥ 3 and its five starting values via transfer matrices.",
+        "revision": "38dc719a1a11f58bad2ff03e035ece3aa0ac9561",
+        "sha256": "c12816c4a1a05df3dd16e9f75fa50093e7d2900b1e1537ee1c162a19491b057d"
+      },
+      "state": "preparing",
+      "target_digest": "d959d05f4ec6743834574294b4ef0e3d59d9af91dbb6434d9160dadfea35269b"
+    }
+  }
 }
