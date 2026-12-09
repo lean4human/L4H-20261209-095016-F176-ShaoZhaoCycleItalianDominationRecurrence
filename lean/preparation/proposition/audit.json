@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 3 the two neighbours are the other two vertices and the closing edge is included. The cycle interpretation begins at n = 3.",
+      "clause": "labelled-cycle",
+      "conclusion": "The recurrence applies to each of these labelled cycles, and every count appearing in its equality has a length at least three.",
+      "definitions": "The label i in Fin n corresponds to v_{i+1} in the paper. finRotate and its inverse give the cyclic successor and predecessor.",
+      "dependencies": "Section 2.1, p. 5, gives the cycle edges. Section 6.1, p. 18, spells out the closing edge, and Mathlib supplies the cyclic permutation finRotate.",
+      "hypotheses": "Section 2.1 specifies finite simple undirected cycles with n ≥ 3. In that range the predecessor and successor are distinct and exhaust the open neighbourhood.",
+      "nonvacuity": "There is one cyclic labelling model Fin n at every admissible length, beginning with the triangle, so the quantifier includes arbitrarily large cycles.",
+      "quantifiers": "The Lean binder ranges over every natural n at least three, which indexes exactly the integers n at least three in the frozen statement.",
+      "scope_and_credit": "Shao and Zhao fix the graph convention, which this target represents using finite cyclic labels and applies solely to the cycle total count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i = 0 and i = n−1 the permutation and its inverse wrap around, reproducing conditions (D1) and (D3) in §6.1.",
+      "clause": "italian-condition",
+      "conclusion": "The test at a zero is a neighbour sum of at least two. Either a neighbour of value two or two neighbours of value one suffices.",
+      "definitions": "Fin 3 has the values zero, one and two. The .val fields add the natural values at the predecessor and successor with ordinary natural addition.",
+      "dependencies": "Definition 2.1, p. 5, defines the local inequality, and §6.1, p. 18, writes it as the three position cases (D1)–(D3).",
+      "hypotheses": "The label f i = 0 triggers the condition in Definition 2.1. For each n ≥ 3 the two cyclic indices give precisely the open neighbours.",
+      "nonvacuity": "The constant-one map satisfies the predicate at every length. A map with one zero and all other values one meets the bound at equality for n ≥ 3.",
+      "quantifiers": "For each map f : Fin n → Fin 3, the predicate checks every vertex i and imposes its inequality when f i is zero.",
+      "scope_and_credit": "The predicate implements the authors’ Italian or Roman {2}-domination convention, including the admissible case of two neighbours of value one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weight-zero map fails the neighbour condition for n ≥ 3. The weight-2n map is uniquely the constant-two function and contributes one.",
+      "clause": "total-count",
+      "conclusion": "The weight classes are disjoint and exhaust the valid maps, so the cardinality a(n) equals the sum of d_I(C_n,k) over all weights.",
+      "definitions": "Filtering by IsItalian and taking the cardinality counts individual valid maps. The unique sum of the labels on each map defines its weight class.",
+      "dependencies": "Definitions 1.1–1.2, p. 2, identify d_I with the size of the weight-k class. Lean uses finite function enumeration and a decidable filter.",
+      "hypotheses": "The filter requires IsItalian alone. It counts each valid map irrespective of its weight, which always lies between zero and 2n.",
+      "nonvacuity": "The constant-two map is an explicit element of the filtered set for every n ≥ 3, giving a positive total even before enumeration.",
+      "quantifiers": "For each admissible n, Finset.univ ranges over every map from the fixed vertex set to the three allowed values.",
+      "scope_and_credit": "The source counts functions on the fixed cycle. Distinct functions related by rotating or reflecting their labels remain distinct elements of the finite set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The instance n = 3 determines a(8) from a(3) through a(7). The recurrence then determines each next term in increasing cycle length.",
+      "clause": "integer-recurrence",
+      "conclusion": "The equation has right-side coefficients 2, 2, 1, −1 and −1 at offsets 4, 3, 2, 1 and 0 respectively, and gives a(n+5) as an integer equality.",
+      "definitions": "Each a(n+r) is the same total count, cast from Nat to Int before forming the recurrence with signed coefficients.",
+      "dependencies": "Section 9, p. 29, asks for a transfer-matrix recurrence. The pinned proof counts closed walks by matrix traces and uses a degree-five matrix identity.",
+      "hypotheses": "The bound 3 ≤ n keeps all six counts on simple cycles. No matrix assumptions on n or on the functions are added by the statement.",
+      "nonvacuity": "For n = 3 the equality gives 3612, the next count in §8.5 item 8. The arbitrary n binder imposes the same equality at every later length.",
+      "quantifiers": "Every natural n ≥ 3 is included, with no parity, upper bound, or other condition on n.",
+      "scope_and_credit": "Shao and Zhao pose the total-count recurrence problem. TrureTuring supplies these explicit coefficients and proves the resulting all-length equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tuple starts at the triangle and ends at the last index needed to apply the recurrence at n = 3.",
+      "clause": "initial-counts",
+      "conclusion": "The conjunction pairs lengths 3, 4, 5, 6 and 7 with totals 23, 60, 167, 467 and 1297, respectively.",
+      "definitions": "Each equality uses the same unweighted cardinality function a as the recurrence. The numerals on both sides are interpreted in Nat.",
+      "dependencies": "Section 8.5 item 8, p. 28, supplies the reported totals. The pinned Lean theorem proves the five values from integer matrix traces and casts them back to Nat.",
+      "hypotheses": "All five cycles satisfy n ≥ 3. The initial equalities are unconditional and appear alongside the universal recurrence.",
+      "nonvacuity": "At n = 3 the paper’s Example 8.4 lists the coefficients 6, 7, 6, 3 and 1, which sum to the asserted first total 23.",
+      "quantifiers": "The conjuncts individually assert the five natural count equalities at cycle lengths three, four, five, six and seven.",
+      "scope_and_credit": "The authors report the five numerical values, and the TrureTuring theorem verifies them for the frozen count as the initial data for its recurrence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c30b142903941cb0af301e2fbedde8896a4a5c8df31f906f72ffaaf3ebc05ff7",
+  "repository": "lean4human/L4H-20261209-095016-F176-ShaoZhaoCycleItalianDominationRecurrence",
+  "reviewer_operation": "site-review-KaGWmF33O0lC6IggHEiSwKwRSViFOMt8WpWRvPLcr5Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed paper asks in §9, second bullet, for a complete linear recurrence for the sum of the weight counts on cycles, via a transfer matrix. The cycle and Italian-function definitions on pp. 2, 5 and 18 identify the total with the frozen finite-filter cardinality on labelled cycles of every length n ≥ 3. The frozen equation and all five initial equalities specify the sequence completely: for each next length m ≥ 8 substitute n = m−5. Section 8.5 item 8, p. 28, reports all five starting totals. The fixed TrureTuring theorem supplies the recurrence by a transfer-matrix trace proof and proves those starting totals. The other §9 bullets and the parenthetical numerical ratio have separate mathematical scope.",
+  "source_digest": "c12816c4a1a05df3dd16e9f75fa50093e7d2900b1e1537ee1c162a19491b057d",
+  "target_id": "proposition"
+}

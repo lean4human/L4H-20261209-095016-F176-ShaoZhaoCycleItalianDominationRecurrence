@@ -24,6 +24,30 @@
           "value": "固定阶数的递推式用此前五个计数求出每个环长的总计数，并给出支配该序列的转移矩阵多项式关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The triangle is included. The first recurrence instance starts with the five initial counts at lengths 3 through 7. For every n ≥ 3 the two cyclic neighbours are distinct.",
+        "correspondence": {
+          "conclusion": "The total satisfies a fifth-order recurrence with integer subtraction for every n ≥ 3, with natural initial values 23, 60, 167, 467 and 1297.",
+          "correspondence": "Indexing v_{i+1} by i in Fin n identifies the open neighbourhood with the inverse and forward rotation. Fin 3 gives the three values, and the valid functions partition by weight. The filter cardinality gives their total. The recurrence and initial counts are written as an integer equality under a length binder and five natural equalities.",
+          "definitions": "The cycle uses consecutive labels modulo its length. Italian functions have labels zero through two with neighbour sum at least two at each zero. The total is the size of the set of all such functions.",
+          "hypotheses": "Cycle lengths are integers at least three. At each such length the cycle is finite, simple and undirected, with its vertices fixed in cyclic order.",
+          "reviewer": "site-review-KaGWmF33O0lC6IggHEiSwKwRSViFOMt8WpWRvPLcr5Q",
+          "scope": "The target settles the unweighted total-count recurrence from §9 bullet 2. The weight coefficients, unimodality, and the observed limiting ratio are outside the proposition.",
+          "source_statement": "Shao and Zhao, arXiv:2610.00108v1, §9, second future-work bullet, p. 29, ask for a complete linear recurrence for the cycle total via a transfer matrix. Section 8.5 item 8 reports the starting counts."
+        },
+        "dependencies": "Definitions 1.1–1.2 and 2.1 and §§2.1, 6.1, 8.5 and 9 fix the scope and counting convention. The Lean target uses Mathlib finite types, cyclic permutations and integer arithmetic. The separate proof imports the pinned TrureTuring result.",
+        "domains": "Natural cycle lengths n ≥ 3, finite cyclic vertex sets Fin n, and labels Fin 3. Totals lie in Nat and the recurrence is in Int.",
+        "evidence": {
+          "audit_sha256": "917d599c5ebf0c9d9a50b20c69140a55c1cec6bfbbc2ed831466a4f84431ea5b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c30b142903941cb0af301e2fbedde8896a4a5c8df31f906f72ffaaf3ebc05ff7"
+        },
+        "nonvacuity": "Each n ≥ 3 admits a valid constant-two labelling. At n = 3 the first recurrence instance becomes a(8) = 3612 with the given initial values.",
+        "preparer": "site-publication-38dc719a1a11f58bad2ff03e035ece3aa0ac9561",
+        "reviewer": "site-review-KaGWmF33O0lC6IggHEiSwKwRSViFOMt8WpWRvPLcr5Q",
+        "source_sha256": "c12816c4a1a05df3dd16e9f75fa50093e7d2900b1e1537ee1c162a19491b057d",
+        "target_digest": "d959d05f4ec6743834574294b4ef0e3d59d9af91dbb6434d9160dadfea35269b"
+      },
       "source": {
         "authors": [
           "Pingping Shao",
@@ -35,7 +59,7 @@
         "revision": "38dc719a1a11f58bad2ff03e035ece3aa0ac9561",
         "sha256": "c12816c4a1a05df3dd16e9f75fa50093e7d2900b1e1537ee1c162a19491b057d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d959d05f4ec6743834574294b4ef0e3d59d9af91dbb6434d9160dadfea35269b"
     }
   }
